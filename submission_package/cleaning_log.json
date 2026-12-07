@@ -1,0 +1,181 @@
+{
+  "generated_at_utc": "2026-11-30T08:01:15.058675+00:00",
+  "raw_shape": [
+    523,
+    22
+  ],
+  "operations": [
+    {
+      "column": "Country",
+      "action": "categorical_standardization",
+      "rows_standardized": 9,
+      "unique_before": 23,
+      "unique_after": 16,
+      "mapping": {
+        "PAKISTAN": "Pakistan",
+        "U.K.": "United Kingdom",
+        "UK": "United Kingdom",
+        "united kingdom": "United Kingdom",
+        "United States of America": "United States",
+        "united states": "United States",
+        "canada": "Canada"
+      }
+    },
+    {
+      "column": "Industry",
+      "action": "categorical_standardization",
+      "rows_standardized": 10,
+      "unique_before": 20,
+      "unique_after": 11,
+      "mapping": {
+        "Banking & Finance": "Finance & Banking",
+        "finance & banking": "Finance & Banking",
+        "IT / Technology": "Technology",
+        "technology": "Technology",
+        "Professional Services": "Consulting & Professional Services",
+        "Retail": "Retail & E-commerce",
+        "Retail and E-commerce": "Retail & E-commerce",
+        "Telecom": "Telecommunications",
+        "manufacturing": "Manufacturing"
+      }
+    },
+    {
+      "column": "Company_Size",
+      "action": "categorical_standardization",
+      "rows_standardized": 14,
+      "unique_before": 12,
+      "unique_after": 4,
+      "mapping": {
+        "Enterprise": "Enterprise (1000+)",
+        "Large Enterprise (1000+)": "Enterprise (1000+)",
+        "enterprise (1000+)": "Enterprise (1000+)",
+        "Large": "Large (251-1000)",
+        "Medium": "Medium (51-250)",
+        "Mid-size (51-250)": "Medium (51-250)",
+        "Small": "Small (1-50)",
+        "small (1-50)": "Small (1-50)"
+      }
+    },
+    {
+      "column": "Job_Role",
+      "action": "categorical_standardization",
+      "rows_standardized": 7,
+      "unique_before": 21,
+      "unique_after": 15,
+      "mapping": {
+        "Finance Analyst": "Financial Analyst",
+        "Human Resources Specialist": "HR Specialist",
+        "Project manager": "Project Manager",
+        "SWE": "Software Engineer",
+        "Software Developer": "Software Engineer",
+        "Sales": "Sales Representative"
+      }
+    },
+    {
+      "column": "Age_Group",
+      "action": "categorical_standardization",
+      "rows_standardized": 13,
+      "unique_before": 9,
+      "unique_after": 5,
+      "mapping": {
+        "25\u201334": "25-34",
+        "35 to 44": "35-44",
+        "45 to 54": "45-54",
+        "45\u201354": "45-54"
+      }
+    },
+    {
+      "column": "AI_Agent_Usage",
+      "action": "categorical_standardization",
+      "rows_standardized": 8,
+      "unique_before": 11,
+      "unique_after": 5,
+      "mapping": {
+        "HIGH": "High",
+        "high": "High",
+        "LOW": "Low",
+        "low": "Low",
+        "moderate": "Moderate",
+        "VERY HIGH": "Very High"
+      }
+    },
+    {
+      "column": "AI_Agent_Type",
+      "action": "categorical_standardization",
+      "rows_standardized": 4,
+      "unique_before": 12,
+      "unique_after": 9,
+      "mapping": {
+        "CUSTOMER SERVICE AGENT": "Customer Service Agent",
+        "customer service agent": "Customer Service Agent",
+        "WORKFLOW AUTOMATION AGENT": "Workflow Automation Agent"
+      }
+    },
+    {
+      "column": "AI_Skill_Level",
+      "action": "categorical_standardization",
+      "rows_standardized": 15,
+      "unique_before": 11,
+      "unique_after": 4,
+      "mapping": {
+        "Adv.": "Advanced",
+        "advanced": "Advanced",
+        "EXPERT": "Expert",
+        "expert": "Expert",
+        "intermediate": "Intermediate",
+        "Mid": "Intermediate",
+        "Novice": "Beginner"
+      }
+    },
+    {
+      "column": "Workload_Level",
+      "action": "categorical_standardization",
+      "rows_standardized": 4,
+      "unique_before": 8,
+      "unique_after": 4,
+      "mapping": {
+        "HIGH": "High",
+        "LOW": "Low",
+        "MODERATE": "Moderate",
+        "moderate": "Moderate"
+      }
+    },
+    {
+      "column": "Human_AI_Collaboration",
+      "action": "categorical_standardization",
+      "rows_standardized": 5,
+      "unique_before": 9,
+      "unique_after": 4,
+      "mapping": {
+        "HIGH": "High",
+        "high": "High",
+        "LOW": "Low",
+        "low": "Low",
+        "Medium": "Moderate"
+      }
+    },
+    {
+      "column": "Overall_AI_Impact",
+      "action": "categorical_standardization",
+      "rows_standardized": 4,
+      "unique_before": 7,
+      "unique_after": 4,
+      "mapping": {
+        "highly positive": "Highly Positive",
+        "neutral": "Neutral",
+        "positive": "Positive"
+      }
+    }
+  ],
+  "audit_flags": {
+    "flag_no_agent_structural": 13,
+    "flag_negative_training_hours": 1,
+    "flag_trust_out_of_1_10_scale": 1,
+    "flag_satisfaction_zero": 1,
+    "flag_high_cost_outlier": 3
+  },
+  "cleaned_shape": [
+    523,
+    27
+  ]
+}

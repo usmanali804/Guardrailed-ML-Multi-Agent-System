@@ -1,0 +1,34 @@
+{
+  "AgentMessage": {
+    "message_id": "str (UUID)",
+    "timestamp_utc": "ISO-8601 str",
+    "sender": "str",
+    "recipient": "str",
+    "stage": "str",
+    "status": "Literal['ok', 'warning', 'retry', 'escalated', 'abstained']",
+    "payload": "dict",
+    "evidence_refs": "list[str]"
+  },
+  "SessionState": {
+    "session_id": "str",
+    "user_question": "str",
+    "scenario": "Optional[dict]",
+    "route_plan": "list[str]",
+    "messages": "list[AgentMessage]",
+    "evidence_registry": "dict[str, Any]",
+    "tool_logs": "list[dict]",
+    "errors": "list[str]",
+    "retries_used": "int (max_retries=2)",
+    "escalated": "bool",
+    "escalation_reason": "Optional[str]",
+    "verification_passed": "bool",
+    "human_approval_status": "Literal['pending', 'approved', 'rejected']",
+    "draft_report": "Optional[dict]",
+    "final_report": "Optional[dict]"
+  },
+  "MemoryRetentionPolicy": {
+    "short_term_session_state": "Ephemeral per session_id; cleared via reset_session() after report completion or rejection.",
+    "persistent_memory_scope": "Stores ONLY reports where human_approval_status == 'approved'. Unapproved, rejected, or escalated drafts are never persisted.",
+    "raw_data_and_pii_rule": "No raw CSV rows, user credentials, or API keys are ever persisted in memory."
+  }
+}

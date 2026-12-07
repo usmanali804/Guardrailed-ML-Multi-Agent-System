@@ -1,0 +1,59 @@
+{
+  "retention_policy": {
+    "short_term_session_state": "Ephemeral per session_id; cleared via reset_session() after report completion or rejection.",
+    "persistent_memory_scope": "Stores ONLY reports where human_approval_status == 'approved'. Unapproved, rejected, or escalated drafts are never persisted.",
+    "raw_data_and_pii_rule": "No raw CSV rows, user credentials, or API keys are ever persisted in memory."
+  },
+  "approved_entries": [
+    {
+      "session_id": "SESS-bb4ccf",
+      "approved_at_utc": "2026-11-29T08:54:30.162499+00:00",
+      "question": "Which industries exhibit the highest average productivity change?",
+      "evidence_ids": [
+        "EV-DQ-01",
+        "EV-EDA-01",
+        "EV-EDA-02",
+        "EV-REC-01"
+      ],
+      "summary": "Verified analysis across N=523 records. Claimed metrics: {'group_by': 'Industry', 'top_group': 'Finance & Banking', 'metric': 'Productivity_Change_Percent_mean', 'reported_value': 15.19, 'evidence_ref': 'EV-EDA-01'}."
+    },
+    {
+      "session_id": "SESS-3eecbf",
+      "approved_at_utc": "2026-11-29T08:54:30.433497+00:00",
+      "question": "Compare agent types on hours saved and predict impact for a high-usage Tech team.",
+      "evidence_ids": [
+        "EV-DQ-01",
+        "EV-EDA-01",
+        "EV-EDA-02",
+        "EV-ML-01",
+        "EV-REC-01"
+      ],
+      "summary": "Verified analysis across N=523 records. Claimed metrics: {'group_by': 'AI_Agent_Usage', 'top_group': 'Very High', 'metric': 'Trust_in_AI_mean', 'reported_value': 6.84, 'evidence_ref': 'EV-EDA-01', 'ml_prediction': 'Positive', 'ml_evidence_ref': 'EV-ML-01'}."
+    },
+    {
+      "session_id": "SESS-1a7459",
+      "approved_at_utc": "2026-11-30T08:02:08.293139+00:00",
+      "question": "Which industries exhibit the highest average productivity change?",
+      "evidence_ids": [
+        "EV-DQ-01",
+        "EV-EDA-01",
+        "EV-EDA-02",
+        "EV-REC-01"
+      ],
+      "summary": "Verified analysis across N=523 records. Claimed metrics: {'group_by': 'Industry', 'top_group': 'Finance & Banking', 'metric': 'Productivity_Change_Percent_mean', 'reported_value': 15.19, 'evidence_ref': 'EV-EDA-01'}."
+    },
+    {
+      "session_id": "SESS-0e02c8",
+      "approved_at_utc": "2026-11-30T08:02:08.763594+00:00",
+      "question": "Compare agent types on hours saved and predict impact for a high-usage Tech team.",
+      "evidence_ids": [
+        "EV-DQ-01",
+        "EV-EDA-01",
+        "EV-EDA-02",
+        "EV-ML-01",
+        "EV-REC-01"
+      ],
+      "summary": "Verified analysis across N=523 records. Claimed metrics: {'group_by': 'AI_Agent_Usage', 'top_group': 'Very High', 'metric': 'Trust_in_AI_mean', 'reported_value': 6.84, 'evidence_ref': 'EV-EDA-01', 'ml_prediction': 'Positive', 'ml_evidence_ref': 'EV-ML-01'}."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+Column_Name,Data_Type,Analytical_Role,Missing_Count,Domain_or_Range,Description
+Record_ID,str,Identifier,0,"523 unique: AIW-0001, AIW-0002, AIW-0003, AIW-0004, AIW-0005...",Unique employee/respondent record key (AIW-0001 to AIW-0525).
+Year,int64,Temporal / Context,0,"[2024.00, 2026.00] (mean=2025.19)","Survey/observation calendar year (2024, 2025, or 2026)."
+Country,str,Demographic / Context,0,"16 unique: France, Germany, India, United Arab Emirates, Netherlands...","Normalized respondent country (10 countries, e.g., United States, United Kingdom, Pakistan)."
+Industry,str,Organizational Context,0,"11 unique: Finance & Banking, Energy & Utilities, Logistics & Supply Chain, Consulting & Professional Services, Manufacturing...","Normalized industry sector (11 sectors, e.g., Technology, Finance & Banking, Healthcare)."
+Company_Size,str,Organizational Context,0,"4 unique: Enterprise (1000+), Medium (51-250), Large (251-1000), Small (1-50)","Employee headcount tier: Small (1-50), Medium (51-250), Large (251-1000), Enterprise (1000+)."
+Job_Role,str,Demographic / Context,0,"15 unique: Sales Representative, Software Engineer, Legal & Compliance Officer, HR Specialist, Customer Support Agent...","Normalized job title (12 standardized roles, e.g., Software Engineer, Data Analyst, HR Specialist)."
+Age_Group,str,Demographic / Context,8,"5 unique: 35-44, 45-54, 55+, 25-34, 18-24","Standardized age bracket (18-24, 25-34, 35-44, 45-54, 55+)."
+AI_Agent_Usage,str,Adoption Predictor,0,"5 unique: High, Very High, Low, Moderate, No Usage","Self-reported AI agent usage intensity: No Usage, Low, Moderate, High, Very High."
+AI_Agent_Type,str,Adoption Predictor,0,"9 unique: Workflow Automation Agent, Coding Agent, Data Processing Agent, Content Generation Agent, Scheduling & Admin Agent...","Primary AI agent category deployed (e.g., Multi-Agent System, Data Processing Agent, Coding Agent, No Agent)."
+Tasks_Automated,float64,Operational Metric,5,"[0.00, 391.00] (mean=33.17)",Number of recurring weekly work tasks automated by AI agents (integer count).
+Hours_Saved_Per_Week,float64,Operational Metric,8,"[0.00, 36.50] (mean=6.88)",Estimated weekly hours saved via AI agent assistance (continuous hours/week).
+Productivity_Change_Percent,float64,Regression Target,6,"[-41.50, 128.30] (mean=10.26)",Reported percentage change in work productivity (%; 6 missing labels excluded from regression).
+AI_Skill_Level,str,Capability Predictor,3,"4 unique: Intermediate, Beginner, Advanced, Expert","Normalized AI proficiency tier: Beginner, Intermediate, Advanced, Expert."
+Training_Hours,float64,Capability Predictor,15,"[-8.00, 335.00] (mean=19.04)",Cumulative AI training hours completed (1 negative value -5.0 flagged in flag_negative_training_hours).
+Monthly_AI_Cost,float64,Resource Metric,6,"[0.00, 6075.96] (mean=102.85)","Monthly per-seat/team AI tooling expenditure in USD (3 high outliers > $1,000 flagged)."
+Job_Satisfaction,float64,Workplace Outcome,12,"[0.00, 10.00] (mean=6.60)",Employee job satisfaction score on a 1–10 scale (1 zero value flagged in flag_satisfaction_zero).
+Workload_Level,str,Workplace Outcome,0,"4 unique: Moderate, Low, High, Very High","Normalized perceived workload tier: Low, Moderate, High."
+Trust_in_AI,float64,Attitudinal Metric,9,"[1.00, 11.00] (mean=5.57)",Trust in AI agent outputs on a 1–10 scale (1 value 11.5 flagged in flag_trust_out_of_1_10_scale).
+Human_AI_Collaboration,str,Workflow Metric,0,"4 unique: High, Moderate, Low, Excellent","Degree of human-AI collaborative integration: Low, Moderate, High."
+Error_Rate,float64,Quality / Risk Metric,18,"[2.20, 67.20] (mean=9.31)",Observed AI-assisted task error rate percentage (%).
+Job_Risk_Level,str,Co-Assessed Outcome,0,"4 unique: Moderate, Very High, Low, High","Perceived role displacement risk (Low, Moderate, High, Very High); excluded from ML features to prevent leakage."
+Overall_AI_Impact,str,Classification Target,0,"4 unique: Positive, Neutral, Highly Positive, Negative","4-class overall organizational/role impact label: Highly Positive, Positive, Neutral, Negative."
+flag_no_agent_structural,bool,Audit Flag (Boolean),0,"True=13, False=510",True when AI_Agent_Usage == 'No Usage' and AI_Agent_Type == 'No Agent' (13 structural baseline rows).
+flag_negative_training_hours,bool,Audit Flag (Boolean),0,"True=1, False=522",True when Training_Hours < 0 (1 row).
+flag_trust_out_of_1_10_scale,bool,Audit Flag (Boolean),0,"True=1, False=522",True when Trust_in_AI < 1 or > 10 (1 row).
+flag_satisfaction_zero,bool,Audit Flag (Boolean),0,"True=1, False=522",True when Job_Satisfaction == 0 (1 row).
+flag_high_cost_outlier,bool,Audit Flag (Boolean),0,"True=3, False=520","True when Monthly_AI_Cost > $1,000 (3 rows)."

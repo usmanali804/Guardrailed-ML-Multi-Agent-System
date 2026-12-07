@@ -1,0 +1,99 @@
+{
+  "schema_audit": {
+    "description": "Inspect dataset dimensions, column types, missingness, and audit flags.",
+    "permitted_operations": [
+      "read_metadata",
+      "count_nulls"
+    ],
+    "input_schema": {
+      "columns": "Optional[list[str]]"
+    },
+    "output_schema": {
+      "rows": "int",
+      "columns": "int",
+      "missing_counts": "dict",
+      "flag_counts": "dict"
+    }
+  },
+  "filter_data": {
+    "description": "Filter records by exact equality or list membership on valid columns.",
+    "permitted_operations": [
+      "select_rows_read_only"
+    ],
+    "input_schema": {
+      "filters": "dict[str, Union[Any, list[Any]]]"
+    },
+    "output_schema": {
+      "matched_rows": "int",
+      "applied_filters": "dict",
+      "sample_record_ids": "list[str]"
+    }
+  },
+  "aggregate_data": {
+    "description": "Group by one categorical column and compute count, missingness, mean, and median.",
+    "permitted_operations": [
+      "groupby_agg_read_only"
+    ],
+    "input_schema": {
+      "group_by": "str",
+      "metrics": "list[str]",
+      "filters": "Optional[dict]",
+      "sort_by": "Optional[str]",
+      "ascending": "bool"
+    },
+    "output_schema": {
+      "group_by": "str",
+      "metrics": "list[str]",
+      "total_rows_used": "int",
+      "table": "list[dict]"
+    }
+  },
+  "plot_chart": {
+    "description": "Generate a deterministic horizontal bar chart from an aggregated table and save as PNG.",
+    "permitted_operations": [
+      "render_bar_chart"
+    ],
+    "input_schema": {
+      "group_by": "str",
+      "metric": "str",
+      "title": "str",
+      "filename": "str",
+      "filters": "Optional[dict]"
+    },
+    "output_schema": {
+      "chart_path": "str",
+      "bars_plotted": "int"
+    }
+  },
+  "predict_outcome": {
+    "description": "Predict Overall_AI_Impact (classifier) or Productivity_Change_Percent (regressor).",
+    "permitted_operations": [
+      "model_inference_read_only"
+    ],
+    "input_schema": {
+      "task": "Literal['classification', 'regression']",
+      "scenario": "dict[str, Any]"
+    },
+    "output_schema": {
+      "task": "str",
+      "prediction": "Any",
+      "probabilities": "Optional[dict]",
+      "caveat": "str"
+    }
+  },
+  "generate_recommendation": {
+    "description": "Produce evidence-grounded workplace recommendations tied to verified subgroup metrics.",
+    "permitted_operations": [
+      "synthesize_grounded_guidance"
+    ],
+    "input_schema": {
+      "focus_area": "Literal['training', 'agent_selection', 'workload_risk', 'general']",
+      "evidence_records": "list[dict]"
+    },
+    "output_schema": {
+      "focus_area": "str",
+      "recommendations": "list[dict]",
+      "limitations": "str"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "session_state": {
+    "session_id": "str (UUID prefix)",
+    "created_at_utc": "str (ISO-8601)",
+    "user_question": "str",
+    "scenario": "Optional[dict[str, Any]]",
+    "route_selected": "Literal['eda_only', 'ml_only', 'eda_and_ml', 'abstained']",
+    "retry_count": "int (0..max_retries)",
+    "escalated": "bool",
+    "escalation_reason": "Optional[str]",
+    "evidence_registry": "list[dict] (shared citations: id, source, filters, rows_used, summary)",
+    "messages": "list[AgentMessage]",
+    "tool_audit_log": "list[dict]",
+    "verification_status": "Literal['pending', 'passed', 'failed_escalated']",
+    "human_approval_status": "Literal['pending', 'approved', 'rejected', 'not_required']",
+    "final_report": "Optional[dict]"
+  },
+  "agent_message": {
+    "step": "int",
+    "timestamp_utc": "str (ISO-8601)",
+    "sender": "Literal['supervisor', 'data_quality_agent', 'eda_agent', 'ml_agent', 'recommendation_agent', 'verification_agent', 'human_gate']",
+    "receiver": "str",
+    "intent": "str",
+    "payload": "dict[str, Any]",
+    "evidence_refs": "list[str]"
+  },
+  "persistent_memory_policy": {
+    "storage_file": "approved_memory.json",
+    "write_condition": "Persisted ONLY when verification_status == 'passed' AND human_approval_status == 'approved'.",
+    "prohibited_writes": "Unverified drafts, human-rejected reports, and safety-blocked queries are never persisted.",
+    "retention_and_reset": "Short-term SessionState resets via reset_session() per run; persistent memory caps at 50 FIFO entries and resets via clear_persistent_memory()."
+  }
+}
